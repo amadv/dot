@@ -15,10 +15,12 @@ export GOBIN="~/.local/bin"
 
 alias dot="cd $HOME/Repos/github.com/amadv/dot"
 alias repos="cd $HOME/Repos/github.com/amadv"
-alias aj="cd $HOME/Repos/github.com/amadv/aj-private && claude"
-alias blog="cd $HOME/Repos/github.com/amadv/amadv.github.io && claude"
+alias aj="cd $HOME/Repos/github.com/amadv/aj-private && deepcode"
+alias blog="cd $HOME/Repos/github.com/amadv/amadv.github.io && deepcode"
 alias undo="git reset --soft HEAD~1"
 alias youtube-mp3="youtube-dl --extract-audio --audio-format mp3"
+alias dark="cp ~/.config/alacritty/dark.toml ~/.config/alacritty/current-theme.toml"
+alias light="cp ~/.config/alacritty/light.toml ~/.config/alacritty/current-theme.toml"
 
 # Load additional shell scripts from ~/.bashrc.d if the directory exists
 if [ -d ~/.bashrc.d ]; then

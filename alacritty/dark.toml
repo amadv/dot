@@ -1,0 +1,7 @@
+[window]
+decorations_theme_variant = "Dark"
+
+[colors.primary]
+background = '#202020'
+foreground = '#ffffff'
+# Add the rest of your dark theme ANSI colors here

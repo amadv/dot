@@ -1,0 +1,8 @@
+[window]
+decorations_theme_variant = "Light"
+
+[colors.primary]
+background = '#ffffea'
+foreground = '#000000'
+# Add the rest of your light theme ANSI colors here
+
