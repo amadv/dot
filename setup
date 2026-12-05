@@ -12,6 +12,7 @@ files=(
     "lynx/lynx.lss"
     "lynx/lynx.cfg"
     "bash/.bashrc"
+    "git/.gitconfig"
 )
 
 # Create symbolic links
