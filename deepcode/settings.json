@@ -1,0 +1,9 @@
+{
+  "env": {
+    "MODEL": "deepseek-v4-flash",
+    "BASE_URL": "https://api.deepseek.com",
+    "API_KEY": "sk-ee5a0c842c75429fafdb90fc72e81b2b"
+  },
+  "thinkingEnabled": false,
+  "reasoningEffort": "low"
+}
