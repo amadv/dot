@@ -138,6 +138,7 @@
     tmux
     htop
     lynx
+    fzf
     tig
     gh # github cli
     opencode

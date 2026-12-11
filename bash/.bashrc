@@ -21,6 +21,10 @@ alias undo="git reset --soft HEAD~1"
 alias youtube-mp3="youtube-dl --extract-audio --audio-format mp3"
 alias dark="cp ~/.config/alacritty/dark.toml ~/.config/alacritty/current-theme.toml"
 alias light="cp ~/.config/alacritty/light.toml ~/.config/alacritty/current-theme.toml"
+alias nix-list="nixos-rebuild list-generations"
+alias nix-clean="sudo nix-collect-garbage -d && sudo nixos-rebuild boot"
+alias nix-update="sudo nixos-rebuild --switch --upgrade"
+alias flake-update="nix flake update"
 
 # Load additional shell scripts from ~/.bashrc.d if the directory exists
 if [ -d ~/.bashrc.d ]; then
