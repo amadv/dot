@@ -23,7 +23,7 @@ alias dark="cp ~/.config/alacritty/dark.toml ~/.config/alacritty/current-theme.t
 alias light="cp ~/.config/alacritty/light.toml ~/.config/alacritty/current-theme.toml"
 alias nix-list="nixos-rebuild list-generations"
 alias nix-clean="sudo nix-collect-garbage -d && sudo nixos-rebuild boot"
-alias nix-update="sudo nixos-rebuild --switch --upgrade"
+alias nix-update="sudo nixos-rebuild switch --upgrade"
 alias flake-update="nix flake update"
 
 # Load additional shell scripts from ~/.bashrc.d if the directory exists
