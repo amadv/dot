@@ -131,6 +131,7 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     vim
+    vis
     wget
     git
     curl
@@ -141,7 +142,14 @@
     fzf
     tig
     gh # github cli
+    wezterm
     opencode
+    (github-copilot-app.overrideAttrs (oldAttrs: {
+      buildInputs = (oldAttrs.buildInputs or [ ]) ++ [
+        libpulseaudio
+      ];
+    }))
+    android-studio
     docker-compose # Enables `docker compose` (v2 plugin) and `docker-compose`
     podman-compose # Optional: enables `podman-compose` if you use compose with Podman
   ];
@@ -156,6 +164,9 @@
 
   # Enable Flatpak
   services.flatpak.enable = true;
+  
+  # Enable Android Studio License Acceptance
+  nixpkgs.config.android_sdk.accept_license = true; 
 
   # Automatic systemd service to ensure the Flathub remote is added
   systemd.services.flatpak-repo = {
