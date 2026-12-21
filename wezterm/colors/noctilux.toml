@@ -1,0 +1,59 @@
+[colors]
+foreground = '#cccccc'
+background = '#202020'
+cursor_fg = '#202020'
+cursor_border = '#cccccc'
+cursor_bg = '#cccccc'
+selection_fg = '#ffffff'
+selection_bg = '#5f5f5f'
+
+ansi = [
+  '#292929', # black (base02)
+  '#ff3333', # red
+  '#aaffaa', # green
+  '#aaeecc', # yellow
+  '#aaccff', # blue
+  '#FF1F69', # magenta
+  '#aadddd', # cyan
+  '#e9e2cb'  # white (base00)
+]
+brights = [
+  '#5f5f5f', # bright black (base01)
+  '#ff8888', # bright red
+  '#aaffaa', # bright green
+  '#aaeecc', # bright yellow
+  '#aaccff', # bright blue
+  '#ccaaff', # bright magenta
+  '#aadddd', # bright cyan
+  '#fcf4dc'  # bright white (base3)
+]
+
+[colors.tab_bar]
+background = "#292929"
+
+[colors.tab_bar.active_tab]
+fg_color = "#cccccc"
+bg_color = "#202020"
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+fg_color = "#5f5f5f"
+bg_color = "#292929"
+
+[colors.tab_bar.inactive_tab_hover]
+fg_color = "#cccccc"
+bg_color = "#5f5f5f"
+
+[colors.tab_bar.new_tab_hover]
+fg_color = "#cccccc"
+bg_color = "#5f5f5f"
+intensity = "Bold"
+
+[colors.tab_bar.new_tab]
+fg_color = "#5f5f5f"
+bg_color = "#292929"
+
+[metadata]
+name = 'noctilux'
+author = 'sjrmanning (WezTerm port)'
+origin_url = 'https://github.com/sjrmanning/noctilux-theme'

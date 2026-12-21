@@ -1,0 +1,60 @@
+[colors]
+foreground = '#ffffff' # fg-main
+background = '#000000' # bg-main
+cursor_fg = '#000000' # bg-main
+cursor_border = '#ffffff' # fg-main
+cursor_bg = '#ffffff' # fg-main
+selection_fg = '#ffffff' # fg-region
+selection_bg = '#5a5a5a' # bg-region
+
+ansi = [
+  '#000000', # black
+  '#ff5f59', # red
+  '#00d3d0', # green -> cyan (replaces bright green in prompts/folders)
+  '#b6a0ff', # yellow -> magenta-cooler (Emacs keyword purple)
+  '#2fafff', # blue
+  '#feacd0', # magenta (Emacs function/type pink-magenta)
+  '#00bcff', # cyan -> blue-cooler (Emacs variable cyan-blue)
+  '#a6a6a6'  # white
+]
+brights = [
+  '#595959', # bright black
+  '#ff7f9f', # bright red (red-warmer)
+  '#6ae4b9', # bright green -> cyan-cooler (subtle mint-cyan)
+  '#79a8ff', # bright yellow -> blue-warmer (Emacs string blue)
+  '#79a8ff', # bright blue (blue-warmer)
+  '#b6a0ff', # bright magenta (magenta-cooler)
+  '#82b0ec', # bright cyan -> blue-faint
+  '#ffffff'  # bright white
+]
+
+[colors.tab_bar]
+background = "#1e1e1e" # bg-dim
+
+[colors.tab_bar.active_tab]
+fg_color = "#ffffff" # fg-main
+bg_color = "#000000" # bg-main
+intensity = "Bold"
+
+[colors.tab_bar.inactive_tab]
+fg_color = "#989898" # fg-dim
+bg_color = "#2f2f2f" # bg-inactive
+
+[colors.tab_bar.inactive_tab_hover]
+fg_color = "#ffffff" # fg-main
+bg_color = "#535353" # bg-active
+
+[colors.tab_bar.new_tab_hover]
+fg_color = "#ffffff" # fg-main
+bg_color = "#535353" # bg-active
+intensity = "Bold"
+
+[colors.tab_bar.new_tab]
+fg_color = "#989898" # fg-dim
+bg_color = "#1e1e1e" # bg-dim
+
+[metadata]
+name = 'modus-vivendi'
+author = 'zibebe'
+origin_url = 'https://protesilaos.com'
+
