@@ -1,13 +1,13 @@
-;; ==============================================================================
-;; CRASH-PROOF MINIMALIST EMACS CONFIGURATION (.emacs)
-;; Safe package manager with fallback to ensure UI, Fonts, and Themes always load
-;; ==============================================================================
+;; -*- lexical-binding: t; -*-
+
+;;; CRASH-PROOF MINIMALIST EMACS CONFIGURATION (.emacs)
+;;; Safe package manager with fallback to ensure UI, Fonts, and Themes always load
 
 ;; --- Package System Initialization ---
 (require 'package)
-(setq package-archives '(("melpa"   . "https://melpa.org")
-                         ("nongnu"  . "https://gnu.org")
-                         ("gnu"     . "https://gnu.org")))
+(setq package-archives '(("melpa"   . "https://melpa.org/packages/")
+                         ("nongnu"  . "https://elpa.nongnu.org/nongnu/")
+                         ("gnu"     . "https://elpa.gnu.org/packages/")))
 
 (setq package-check-signature nil)
 (package-initialize)
@@ -31,9 +31,8 @@
 (require 'use-package)
 (setq use-package-always-ensure nil) ; Switched to nil so use-package doesn't crash later
 
-;; ==============================================================================
-;; 1. VISUAL PURIFICATION & TYPOGRAPHY (Nano-Emacs Inspired)
-;; ==============================================================================
+
+;;; 1. VISUAL PURIFICATION & TYPOGRAPHY (Nano-Emacs Inspired)
 
 ;; Set the default font to Ubuntu Mono (Will always run now!)
 (set-face-attribute 'default nil :font "Ubuntu Mono" :height 150)
@@ -62,9 +61,8 @@
 (set-face-inverse-video 'vertical-border nil)
 (set-face-background 'vertical-border (face-background 'default))
 
-;; ==============================================================================
-;; 2. QUALITY OF LIFE COMMANDS (Buffers, Windows & Navigation)
-;; ==============================================================================
+
+;;; 2. QUALITY OF LIFE COMMANDS (Buffers, Windows & Navigation)
 
 ;; --- Sound ---
 (setq ring-bell-function 'ignore)
@@ -93,9 +91,12 @@
 
 (global-set-key (kbd "C-x k") 'my/kill-inner-buffer) ; Overrides default hook prompt
 
-;; ==============================================================================
-;; 3. DYNAMIC MODUS THEME MATRIX (GNOME DBUS Hooks)
-;; ==============================================================================
+;; Makes the buffer list take over current window, not pretty but practical
+(global-set-key (kbd "C-x C-b") 'buffer-menu)
+
+
+;;; 3. DYNAMIC MODUS THEME MATRIX (GNOME DBUS Hooks)
+
 ;; Note: Modus themes come built-in with modern Emacs versions. 
 ;; If the package failed to download, it will naturally fall back to the built-in copy.
 (use-package modus-themes
@@ -148,10 +149,103 @@
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
- '(package-selected-packages nil))
+ '(package-selected-packages
+   '(elfeed elfeedx envrc magit marginalia modus-themes projectile
+	    vertico)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+
+
+;;; 4. MAGIT — GIT PORCELAIN
+
+(my/safe-package-install 'magit)
+
+(use-package magit
+  :defer t
+  :bind ("C-x g" . magit-status))
+
+
+;;; 6. DIRED
+
+(require 'dired-x)
+(setq dired-omit-files
+      (concat dired-omit-files "\\|^\\..+$"))
+(setq-default dired-dwim-target t)
+(setq dired-listing-switches "-alh")
+(setq dired-mouse-drag-files t)
+(put 'dired-find-alternate-file 'disabled nil)
+(with-eval-after-load 'dired
+  (define-key dired-mode-map (kbd "F") #'find-name-dired))
+
+
+;;; Elfeed
+
+(use-package elfeed
+  :ensure t
+  :bind ("C-x w" . elfeed)
+  :custom
+  (elfeed-feeds
+   '(("https://lobste.rs/rss" lobsters tech)
+     ("https://news.ycombinator.com/rss" hn tech)))
+
+  :config
+  ;; Open links in EWW instead of an external browser
+  (setq browse-url-browser-function #'eww-browse-url))
+(setq-default elfeed-search-filter "@15-days-ago ")
+
+
+;;; Org Mode
+
+(setq org-directory "~/org")
+(global-set-key (kbd "C-c o") (lambda () (interactive) (dired "~/org/")))
+
+
+;;; EWW
+
+(setq shr-use-fonts nil)
+;; NOTE: sum with ai: 1) Select text, 2) M-| 3) opencode run "Sum text"
+
+
+;;; Projectile
+
+(my/safe-package-install 'projectile)
+
+(use-package projectile
+  :defer t
+  :init
+  (projectile-mode +1)
+  :bind-keymap ("C-c p" . projectile-command-map))
+
+
+;;; Programming
+
+(use-package eglot
+  :ensure nil
+  :config
+  (setq eglot-autoshutdown t
+        eglot-confirm-server-edits nil
+        eglot-report-progress t
+        eglot-extend-to-xref t
+        eglot-sync-connect 1
+        eglot-connect-timeout 60
+        eglot-autoreconnect t)
+  :hook
+  (python-ts-mode . eglot-ensure)
+  (rust-ts-mode . eglot-ensure)
+  (go-ts-mode . eglot-ensure)
+  (js-ts-mode . eglot-ensure)
+  (typescript-ts-mode . eglot-ensure)
+  (java-ts-mode . eglot-ensure)
+  (kotlin-ts-mode . eglot-ensure)
+  (lua-mode . eglot-ensure)
+  (perl-mode . eglot-ensure)
+  (c-ts-mode . eglot-ensure)
+  (c++-ts-mode . eglot-ensure))
+
+(use-package envrc
+  :ensure t
+  :hook (after-init . envrc-global-mode))
